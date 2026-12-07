@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ore Forge 2D — Sandbox Tycoon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <h1>ORE FORGE 2D</h1>
+        <span class="subtitle">Three.js Sandbox Tycoon</span>
+      </div>
+
+      <div class="stats-panel">
+        <div class="stat-row">
+          <span>Cash</span>
+          <strong id="stat-cash">$0</strong>
+        </div>
+        <div class="stat-row">
+          <span>Cash/s</span>
+          <strong id="stat-cps">$0/s</strong>
+        </div>
+        <div class="stat-row">
+          <span>Retirements</span>
+          <strong id="stat-retire">0 (0 RP)</strong>
+        </div>
+        <div class="stat-row">
+          <span>Transcendences</span>
+          <strong id="stat-transcend">0 (0 TS)</strong>
+        </div>
+        <div class="stat-row small">
+          <span>Ores Active</span>
+          <span id="stat-ores">0 / 250</span>
+        </div>
+        <div class="stat-row small">
+          <span>Global Mult</span>
+          <span id="stat-mult">1.00x</span>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button id="btn-rotate" title="Rotate selected (R)">Rotate (R)</button>
+        <button id="btn-demolish" title="Store placed machine (X)">Store (X)</button>
+        <button id="btn-clear" title="Store all machines">Clear Grid</button>
+        <button id="btn-save" title="Save to browser">Save</button>
+      </div>
+
+      <div class="prestige-bar">
+        <button id="btn-retire" class="prestige-btn retire-btn">
+          Retire <small id="retire-req">Req: $1.00B</small>
+        </button>
+        <button id="btn-transcend" class="prestige-btn transcend-btn">
+          Transcend <small id="transcend-req">Req: 10 Retires</small>
+        </button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-cat="belt">Belts</button>
+        <button class="tab" data-cat="dropper">Drop (100)</button>
+        <button class="tab" data-cat="upgrader">Upg (100)</button>
+        <button class="tab" data-cat="melter">Melt (100)</button>
+        <button class="tab" data-cat="special">Special</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="search-input" placeholder="Search 300+ machines..." />
+        <label class="owned-toggle">
+          <input type="checkbox" id="filter-owned" /> Owned
+        </label>
+      </div>
+
+      <div id="catalog-list"></div>
+    </aside>
+
+    <main id="viewport-wrap">
+      <div id="canvas-container"></div>
+      <div id="hud-top">
+        <span id="mode-indicator">Mode: Inspect (Click a machine to place)</span>
+        <span class="controls-hint">Left-Click: Place/Buy | Right-Click: Store | R: Rotate | WASD/Drag: Pan | Wheel: Zoom</span>
+      </div>
+      <div id="tooltip" class="hidden"></div>
+      <div id="toast-container"></div>
+    </main>
+  </div>
+
+  <!-- Prestige / Perk Modal -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">Prestige</h2>
+        <button id="modal-close">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="dropper.js"></script>
+  <script src="upgrader.js"></script>
+  <script src="melter.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
