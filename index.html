@@ -2,63 +2,85 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ore Forge 2D — Sandbox Tycoon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1726'/%3E%3Crect x='6' y='10' width='20' height='14' rx='3' fill='%2338bdf8'/%3E%3Ccircle cx='16' cy='17' r='4' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <title>Ore Forge 2.5D — Sandbox Tycoon</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="app">
-    <aside id="sidebar">
+    <!-- Sidebar (Desktop) / Collapsible Bottom Sheet (Portrait Mobile) / Compact Side Drawer (Landscape Mobile) -->
+    <aside id="sidebar" class="drawer-collapsed">
+      <button id="drawer-handle" type="button" aria-label="Toggle shop drawer">
+        <span class="handle-pill"></span>
+        <span class="handle-label">Shop &amp; Machines</span>
+        <span class="handle-chevron">&#9650;</span>
+      </button>
+
       <div class="brand">
-        <h1>ORE FORGE 2D</h1>
-        <span class="subtitle">Three.js Sandbox Tycoon</span>
+        <div class="brand-row">
+          <div>
+            <h1>ORE FORGE 2.5D</h1>
+            <span class="subtitle">2.5D Machines &middot; 2D Blueprint Floor</span>
+          </div>
+          <div class="brand-icons">
+            <button id="btn-audio" class="icon-btn" title="Toggle sound">&#128266;</button>
+            <button id="btn-goals" class="icon-btn" title="Goals, Contracts & Codex">&#127942;</button>
+            <button id="btn-settings" class="icon-btn" title="Settings & Save">&#9881;</button>
+          </div>
+        </div>
       </div>
 
       <div class="stats-panel">
-        <div class="stat-row">
-          <span>Cash</span>
-          <strong id="stat-cash">$0</strong>
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span class="stat-label">Cash</span>
+            <strong id="stat-cash">$0</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Cash/s</span>
+            <strong id="stat-cps">$0/s</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Retire (RP)</span>
+            <strong id="stat-retire">0 (0 RP)</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Transcend (TS)</span>
+            <strong id="stat-transcend">0 (0 TS)</strong>
+          </div>
         </div>
-        <div class="stat-row">
-          <span>Cash/s</span>
-          <strong id="stat-cps">$0/s</strong>
+        <div class="stat-meta-row">
+          <span>Ores: <b id="stat-ores">0 / 250</b></span>
+          <span>Mult: <b id="stat-mult">1.00x</b></span>
+          <span>Grid: <b id="stat-grid">24&times;16</b></span>
         </div>
-        <div class="stat-row">
-          <span>Retirements</span>
-          <strong id="stat-retire">0 (0 RP)</strong>
-        </div>
-        <div class="stat-row">
-          <span>Transcendences</span>
-          <strong id="stat-transcend">0 (0 TS)</strong>
-        </div>
-        <div class="stat-row small">
-          <span>Ores Active</span>
-          <span id="stat-ores">0 / 250</span>
-        </div>
-        <div class="stat-row small">
-          <span>Global Mult</span>
-          <span id="stat-mult">1.00x</span>
-        </div>
-      </div>
-
-      <div class="action-bar">
-        <button id="btn-rotate" title="Rotate selected (R)">Rotate (R)</button>
-        <button id="btn-demolish" title="Store placed machine (X)">Store (X)</button>
-        <button id="btn-clear" title="Store all machines">Clear Grid</button>
-        <button id="btn-save" title="Save to browser">Save</button>
       </div>
 
       <div class="prestige-bar">
         <button id="btn-retire" class="prestige-btn retire-btn">
-          Retire <small id="retire-req">Req: $1.00B</small>
+          <span class="pb-top">Retire <small id="retire-req">Req: $1.00B</small></span>
+          <span class="progress-track"><span id="retire-progress" class="progress-fill"></span></span>
         </button>
         <button id="btn-transcend" class="prestige-btn transcend-btn">
-          Transcend <small id="transcend-req">Req: 10 Retires</small>
+          <span class="pb-top">Transcend <small id="transcend-req">Req: 10 Retires</small></span>
+          <span class="progress-track"><span id="transcend-progress" class="progress-fill"></span></span>
         </button>
       </div>
 
+      <div class="action-bar">
+        <button id="btn-rotate" title="Rotate selected (R)">Rot <span id="dir-label">&rarr;</span></button>
+        <button id="btn-demolish" title="Store placed machine (X)">Store</button>
+        <button id="btn-undo" title="Undo last build (Ctrl+Z)">Undo</button>
+        <button id="btn-expand" title="Expand factory grid">Expand</button>
+        <button id="btn-clear" title="Store all machines">Clear</button>
+        <button id="btn-save" title="Save to browser">Save</button>
+      </div>
+
       <div class="tabs">
-        <button class="tab active" data-cat="belt">Belts</button>
+        <button class="tab active" data-cat="belt">Logistics</button>
         <button class="tab" data-cat="dropper">Drop (100)</button>
         <button class="tab" data-cat="upgrader">Upg (100)</button>
         <button class="tab" data-cat="melter">Melt (100)</button>
@@ -73,31 +95,67 @@
       </div>
 
       <div id="catalog-list"></div>
+      <div id="save-indicator">Auto-save ready</div>
     </aside>
 
     <main id="viewport-wrap">
       <div id="canvas-container"></div>
-      <div id="hud-top">
-        <span id="mode-indicator">Mode: Inspect (Click a machine to place)</span>
-        <span class="controls-hint">Left-Click: Place/Buy | Right-Click: Store | R: Rotate | WASD/Drag: Pan | Wheel: Zoom</span>
+      <div id="float-layer"></div>
+
+      <!-- Mobile Compact Top Bar -->
+      <div id="mobile-hud">
+        <div class="mh-stat cash"><span id="m-cash">$0</span><small id="m-cps">$0/s</small></div>
+        <div class="mh-stat rp" id="m-rp">0 RP</div>
+        <div class="mh-stat ts" id="m-ts">0 TS</div>
+        <div class="mh-actions">
+          <button id="m-goals" class="mh-btn" title="Goals">&#127942;</button>
+          <button id="m-audio" class="mh-btn" title="Sound">&#128266;</button>
+          <button id="m-settings" class="mh-btn" title="Settings">&#9881;</button>
+        </div>
       </div>
+
+      <!-- Active Event Banner -->
+      <div id="event-banner" class="hidden">
+        <span id="event-icon">&#9889;</span>
+        <span id="event-text">Golden Rush! 2.5x Cash</span>
+        <span id="event-timer">30s</span>
+      </div>
+
+      <div id="hud-top">
+        <span id="mode-indicator">Mode: Inspect (Tap placed machines to Overclock!)</span>
+        <span class="controls-hint">Click/Drag: Build &middot; Right-Click: Store &middot; R: Rotate &middot; Ctrl+Z: Undo &middot; WASD/Mid-Drag: Pan &middot; Wheel: Zoom</span>
+      </div>
+
+      <!-- Floating On-Screen Controls (great for mobile + quick desktop access) -->
+      <div id="touch-controls">
+        <button id="tc-pan" class="tc-btn" title="Toggle Pan / Place mode">&#9995;<small>Pan</small></button>
+        <button id="tc-rotate" class="tc-btn" title="Rotate direction (R)">&#8635;<small id="tc-dir">&rarr;</small></button>
+        <button id="tc-store" class="tc-btn" title="Store mode (X)">&#128230;<small>Store</small></button>
+        <button id="tc-inspect" class="tc-btn" title="Inspect / Overclock mode (Esc)">&#128269;<small>Boost</small></button>
+        <button id="tc-zoom-in" class="tc-btn" title="Zoom in">+</button>
+        <button id="tc-zoom-out" class="tc-btn" title="Zoom out">&minus;</button>
+        <button id="tc-center" class="tc-btn" title="Recenter view">&#8982;</button>
+      </div>
+
       <div id="tooltip" class="hidden"></div>
       <div id="toast-container"></div>
     </main>
   </div>
 
-  <!-- Prestige / Perk Modal -->
+  <!-- Shared Modal (Prestige, Goals/Codex/Contracts, Expand, Settings, Confirm, Offline) -->
   <div id="modal-overlay" class="hidden">
     <div id="modal-box">
       <div class="modal-header">
-        <h2 id="modal-title">Prestige</h2>
-        <button id="modal-close">&times;</button>
+        <h2 id="modal-title">Modal</h2>
+        <button id="modal-close" type="button">&times;</button>
       </div>
       <div id="modal-body"></div>
     </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="audio.js"></script>
+  <script src="models.js"></script>
   <script src="dropper.js"></script>
   <script src="upgrader.js"></script>
   <script src="melter.js"></script>
